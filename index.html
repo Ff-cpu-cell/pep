@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Natural Pencil 🌱</title>
+  <style>
+    /* ====== ESTILOS GENERALES ====== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background-color: #f9fafb;
+      color: #333;
+      line-height: 1.6;
+    }
+    h1, h2, h3 {
+      font-weight: bold;
+      color: #2e7d32;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ====== HEADER Y MENÚ ====== */
+    header {
+      background: white;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .navbar {
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 20px;
+    }
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+      color: #2e7d32;
+    }
+    nav a {
+      margin: 0 15px;
+      font-weight: 500;
+      color: #333;
+    }
+    nav a:hover {
+      color: #2e7d32;
+    }
+    .carrito {
+      background: #4caf50;
+      color: white;
+      padding: 8px 15px;
+      border-radius: 20px;
+      font-weight: bold;
+    }
+
+    /* ====== HERO SECTION ====== */
+    .hero {
+      background: url("https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1600&q=80") no-repeat center/cover;
+      color: white;
+      text-align: center;
+      padding: 120px 20px;
+    }
+    .hero h1 {
+      font-size: 48px;
+      margin-bottom: 15px;
+    }
+    .hero p {
+      font-size: 20px;
+      margin-bottom: 25px;
+    }
+    .hero button {
+      padding: 12px 25px;
+      background: #2e7d32;
+      border: none;
+      border-radius: 5px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .hero button:hover {
+      background: #1b5e20;
+    }
+
+    /* ====== SECCIONES ====== */
+    section {
+      max-width: 1100px;
+      margin: auto;
+      padding: 60px 20px;
+    }
+    section h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 28px;
+    }
+    section p, section ul {
+      text-align: justify;
+      margin-bottom: 20px;
+      color: #444;
+      font-size: 17px;
+    }
+
+    /* ====== TIENDA ====== */
+    .tienda {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+    .producto {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      padding: 20px;
+      text-align: center;
+      transition: transform 0.2s;
+    }
+    .producto:hover {
+      transform: translateY(-5px);
+    }
+    .producto img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+    .producto button {
+      margin-top: 10px;
+      padding: 10px 15px;
+      border: none;
+      background: #2e7d32;
+      color: white;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .producto button:hover {
+      background: #1b5e20;
+    }
+
+    /* ====== SIMULADOR ====== */
+    #simulador {
+      text-align: center;
+    }
+    canvas {
+      background: #e8f5e9;
+      border-radius: 10px;
+      margin-top: 20px;
+    }
+
+    /* ====== FOOTER ====== */
+    footer {
+      background: #2e7d32;
+      color: white;
+      text-align: center;
+      padding: 30px 20px;
+      margin-top: 40px;
+    }
+    footer p {
+      margin-bottom: 10px;
+    }
+    .redes a {
+      margin: 0 10px;
+      color: white;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="navbar">
+      <div class="logo">🌱 Natural Pencil</div>
+      <nav>
+        <a href="#somos">¿Qué Somos?</a>
+        <a href="#info">Información</a>
+        <a href="#cuidados">Cuidados</a>
+        <a href="#problema">Situación</a>
+        <a href="#ventas">Tienda</a>
+        <a href="#simulador">Simulación</a>
+      </nav>
+      <div class="carrito">🛒 <span id="contador">0</span></div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1>Cambiando el mundo, una semilla a la vez</h1>
+    <p>Lápices que siembran futuro. Aprende, escribe y cultiva con Natural Pencil.</p>
+    <button onclick="document.getElementById('ventas').scrollIntoView({behavior:'smooth'})">
+      Ver productos
+    </button>
+  </section>
+
+  <!-- SECCIONES -->
+  <section id="somos">
+    <h2>¿QUÉ SOMOS?</h2>
+    <p>
+      Natural Pencil es un proyecto innovador que busca unir la creatividad, la educación y la sostenibilidad en un solo producto: un lápiz que, al terminarse, se convierte en una semilla lista para ser sembrada. 
+    </p>
+    <p>
+      Nuestro objetivo no es únicamente ofrecer un artículo escolar o de oficina, sino brindar una experiencia educativa que motive a las personas a reflexionar sobre la importancia del cuidado del medio ambiente y la responsabilidad ecológica. Cada lápiz representa un ciclo completo: comienza siendo una herramienta de aprendizaje y termina convirtiéndose en vida.
+    </p>
+    <p>
+      Somos más que una empresa: somos un movimiento que inspira a nuevas generaciones a tomar acción frente a la crisis ambiental. Creemos que un cambio significativo puede comenzar con gestos pequeños, como sembrar una planta después de haber terminado un lápiz.
+    </p>
+  </section>
+
+  <section id="info">
+    <h2>INFORMACIÓN</h2>
+    <p>
+      Nuestros lápices ecológicos están fabricados con materiales biodegradables y no contaminantes. La característica principal es la cápsula de semillas ubicada en el extremo del lápiz, protegida por un recubrimiento soluble que, al contacto con el agua y la tierra, permite la germinación natural.
+    </p>
+    <p>
+      Las semillas pueden variar entre albahaca, cilantro, girasol, menta o incluso especies ornamentales. Esto no solo convierte al lápiz en un producto útil y creativo, sino también en una oportunidad para promover la agricultura urbana y la reconexión con la naturaleza.
+    </p>
+    <p>
+      A través de talleres y guías educativas, buscamos que estudiantes, docentes y familias entiendan que la escritura no solo deja huella en un cuaderno, sino también en la tierra. De esta forma, Natural Pencil fomenta valores como la responsabilidad ambiental, el consumo consciente y la importancia de sembrar vida en tiempos donde el planeta lo necesita con urgencia.
+    </p>
+  </section>
+
+  <section id="cuidados">
+    <h2>CUIDADOS PARA LA SEMILLA</h2>
+    <p>
+      Para asegurar que tu lápiz-semillero crezca adecuadamente, es necesario seguir algunos cuidados básicos que facilitan la germinación y el desarrollo saludable de la planta.
+    </p>
+    <ul style="max-width:800px;margin:auto;">
+      <li><b>Plantar en el momento adecuado:</b> cuando tu lápiz esté demasiado pequeño para escribir, insértalo en una maceta con tierra fértil.</li>
+      <li><b>Riego constante pero moderado:</b> mantén la tierra húmeda sin encharcar, ya que el exceso de agua puede dañar la semilla.</li>
+      <li><b>Luz solar:</b> ubica la maceta en un lugar iluminado donde reciba al menos 4 a 6 horas de sol al día.</li>
+      <li><b>Temperatura adecuada:</b> evita cambios bruscos de clima o exposición directa a temperaturas extremas.</li>
+      <li><b>Paciencia:</b> cada semilla tiene un tiempo distinto de germinación, que puede variar entre 5 y 21 días.</li>
+    </ul>
+    <p>
+      Seguir estos pasos no solo garantiza que tu semilla crezca fuerte, sino que también convierte el cuidado de la planta en una experiencia educativa y de conciencia ambiental. Al sembrar un lápiz, siembras esperanza, vida y futuro.
+    </p>
+  </section>
+
+  <section id="problema">
+    <h2>SITUACIÓN PROBLEMA EN COLOMBIA</h2>
+    <p>
+      Colombia es uno de los países más biodiversos del mundo, pero al mismo tiempo enfrenta grandes problemáticas ambientales. Entre ellas se destacan la deforestación, la contaminación de ríos y fuentes hídricas, el uso excesivo de plásticos y la falta de conciencia sobre el reciclaje y la sostenibilidad.
+    </p>
+    <p>
+      Cada año se pierden miles de hectáreas de bosque debido a la tala indiscriminada y la expansión agrícola. Esto afecta no solo a la flora y fauna, sino también al equilibrio climático del país y a las comunidades que dependen directamente de estos ecosistemas.
+    </p>
+    <p>
+      A través de proyectos como Natural Pencil, buscamos contribuir a una solución práctica: fomentar desde la infancia el hábito de sembrar, cuidar y respetar la naturaleza. Aunque sabemos que un lápiz no detendrá la deforestación, sí creemos que sembrar conciencia desde pequeños gestos puede multiplicar un impacto positivo a largo plazo.
+    </p>
+    <p>
+      Natural Pencil se convierte en una herramienta para inspirar a niños, jóvenes y adultos a ser agentes de cambio, demostrando que es posible transformar un objeto cotidiano en una acción significativa para el planeta.
+    </p>
+  </section>
+
+  <!-- TIENDA -->
+  <section id="ventas">
+    <h2>NUESTROS PRODUCTOS</h2>
+    <p style="text-align:center;max-width:800px;margin:auto;">
+      Cada uno de nuestros productos está diseñado para educar, inspirar y sembrar vida. La tienda Natural Pencil ofrece lápices individuales y paquetes para regalar, siempre enfocados en la sostenibilidad y la educación ambiental.
+    </p>
+    <div class="tienda">
+      <div class="producto">
+        <img src="https://via.placeholder.com/300x200?text=Lápiz+Semilla" alt="Lápiz semilla">
+        <h3>Lápiz Semilla</h3>
+        <p>Lápiz ecológico con cápsula de semilla listo para sembrar al terminar su uso.</p>
+        <p><b>$5.000 COP</b></p>
+        <button onclick="agregarCarrito('Lápiz Semilla', 5000)">Agregar al carrito</button>
+      </div>
+      <div class="producto">
+        <img src="https://via.placeholder.com/300x200?text=Pack+5+Lápices" alt="Pack lápices">
+        <h3>Pack 5 Lápices</h3>
+        <p>Ideal para regalar y compartir. Cada lápiz incluye una semilla distinta.</p>
+        <p><b>$20.000 COP</b></p>
+        <button onclick="agregarCarrito('Pack 5 Lápices', 20000)">Agregar al carrito</button>
+      </div>
+    </div>
+    <div id="resumenCarrito" style="margin-top:30px;text-align:center;"></div>
+  </section>
+
+  <!-- SIMULADOR -->
+  <section id="simulador">
+    <h2>SIMULADOR DE CRECIMIENTO</h2>
+    <p>Observa cómo crece tu semilla en tiempo real y comprende el ciclo de vida de una planta, desde la germinación hasta su desarrollo.</p>
+    <canvas id="canvas" width="400" height="300"></canvas>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 Natural Pencil - Todos los derechos reservados</p>
+    <div class="redes">
+      <a href="#">Facebook</a> |
+      <a href="#">Instagram</a> |
+      <a href="#">Twitter</a>
+    </div>
+  </footer>
+
+  <script>
+    // === Carrito ===
+    let contador = 0;
+    let carrito = [];
+
+    function agregarCarrito(nombre, precio) {
+      contador++;
+      carrito.push({nombre, precio});
+      document.getElementById("contador").textContent = contador;
+
+      // Mostrar resumen
+      let resumen = "<h3>Carrito de Compras</h3><ul>";
+      let total = 0;
+      carrito.forEach(item => {
+        resumen += `<li>${item.nombre} - $${item.precio} COP</li>`;
+        total += item.precio;
+      });
+      resumen += `</ul><p><b>Total: $${total} COP</b></p>`;
+      document.getElementById("resumenCarrito").innerHTML = resumen;
+    }
+
+    // === Simulador de planta ===
+    const canvas = document.getElementById("canvas");
+    const ctx = canvas.getContext("2d");
+    let height = 10;
+
+    function drawPlant() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Tierra
+      ctx.fillStyle = "#795548";
+      ctx.fillRect(0, 250, 400, 50);
+
+      // Tallo
+      ctx.fillStyle = "#2e7d32";
+      ctx.fillRect(195, 250 - height, 10, height);
+
+      // Hojas
+      if (height > 50) {
+        ctx.beginPath();
+        ctx.arc(190, 250 - height + 20, 15, 0, Math.PI * 2);
+        ctx.arc(220, 250 - height + 40, 15, 0, Math.PI * 2);
+        ctx.fillStyle = "#4caf50";
+        ctx.fill();
+      }
+
+      // Crecimiento
+      if (height < 200) {
+        height += 1;
+      }
+    }
+
+    setInterval(drawPlant, 200);
+  </script>
+</body>
+</html>
